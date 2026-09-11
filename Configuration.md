@@ -15,6 +15,8 @@ Everything is editable in the UI. Settings live in `/etc/config/multikmwan` (on 
 | `st_bytes` | `25000000` | Bytes per direction for the manual **Run speed test** button. |
 | `st_timeout` | `25` | Seconds per direction; the rate reached before the cut-off is still recorded. |
 | `st_streams` | `4` | Parallel connections per test. Raise for fast lines or distant servers — a single TCP stream can't fill a fast link over latency. |
+| `busy_skip` | `1` | Skip a scheduled/auto test on a link already in use (keeps the last result). Manual runs always test. |
+| `busy_mbps` | `20` | Current traffic (down+up, Mbps) above which a link counts as busy. |
 | `active_server` | _(blank)_ | Id of a `config server` profile to test against; blank = fallback URLs. |
 | `st_down_url` | Cloudflare | Fallback download URL. `{bytes}` is replaced with the test size. |
 | `st_up_url` | Cloudflare | Fallback upload URL (must accept a raw POST body). |
