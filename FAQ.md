@@ -34,6 +34,13 @@ The default fallback URL is Cloudflare's `speed.cloudflare.com`, which *does* of
 
 `kmwan` has no round-robin mode. Load balance is weighted ECMP, which is per-flow hashed (one connection = one WAN). Equal weights is the closest thing to round-robin, and Fastest keeps the best link primary. See [[How it works|How-it-works]].
 
+## My download looks slower than my line — why?
+
+Two usual causes, both on **Mode & Priority**:
+
+- **Too few streams.** A single TCP connection can't fill a fast link over real latency. Raise **Parallel streams** (default 4; try 8) — MultiKmwan opens several and sums them, like real speed tests. On a Singapore server from the Philippines this went ~99 Mbps (1 stream) to ~650 Mbps (8).
+- **A distant server.** Pick a nearby one via **Browse speedtest.net** (search your city).
+
 ## A single download won't go faster than one line — why?
 
 Because ECMP balances *connections*, not packets. One download is one connection, so it rides one WAN. Load balance raises **total** throughput across many connections, not the speed of any single transfer.
