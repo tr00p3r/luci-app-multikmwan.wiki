@@ -2,7 +2,7 @@
 
 ## How do I use speedtest.net (Ookla)?
 
-**Built in.** On **Mode & Priority → Speed-test servers**, click **Browse speedtest.net** — MultiKmwan fetches the nearest Ookla servers and you Add one with a click; it becomes a server profile you can pick as the active Speed-test server. Under the hood each Ookla server speaks the classic HTTP protocol (a `random4000x4000.jpg` download and an `upload.php` upload), which MultiKmwan measures with `curl` bound to each WAN.
+**Built in.** On **Mode & Priority → Speed-test servers**, click **Browse speedtest.net** — MultiKmwan fetches the nearest Ookla servers (or search by city, ISP or name) and you Add one with a click; it becomes a server profile you can pick as the active Speed-test server. Under the hood each Ookla server speaks the classic HTTP protocol (a `random4000x4000.jpg` download and an `upload.php` upload), which MultiKmwan measures with `curl` bound to each WAN.
 
 If you'd rather not use the picker, the notes below still apply — Ookla has no single fixed URL, so a manual profile needs the per-server download/upload endpoints.
 
