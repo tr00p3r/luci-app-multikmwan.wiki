@@ -28,7 +28,7 @@ Each WAN gets a **stable colour** used consistently across every page — the ca
 - **Auto-rank** every N minutes with a **switch margin** (a new leader must win by X % before `kmwan` is reconfigured, so near-ties don't flap).
 - **Rank by** download, upload, or the sum.
 - Selectable **test sizes** (5–250 MB) for manual and scheduled tests.
-- **Your own speed-test servers**: named server profiles + fallback URLs (see [[Configuration]] and [[FAQ]]).
+- **Your own speed-test servers**: named server profiles + fallback URLs, plus a **Browse speedtest.net** button that adds the nearest Ookla servers with one click (see [[Configuration]] and [[FAQ]]).
 
 ## History (90 days)
 

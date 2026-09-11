@@ -2,7 +2,13 @@
 
 ## How do I use speedtest.net (Ookla)?
 
-**Short answer: not as a plain URL — Ookla doesn't offer one.** MultiKmwan's speed test fetches a URL out of each WAN (either a `{bytes}` endpoint or a fixed-size file). speedtest.net uses a dynamic server list and its own protocol, so there's nothing to paste into the Download/Upload URL fields. Your options:
+**Built in.** On **Mode & Priority → Speed-test servers**, click **Browse speedtest.net** — MultiKmwan fetches the nearest Ookla servers and you Add one with a click; it becomes a server profile you can pick as the active Speed-test server. Under the hood each Ookla server speaks the classic HTTP protocol (a `random4000x4000.jpg` download and an `upload.php` upload), which MultiKmwan measures with `curl` bound to each WAN.
+
+If you'd rather not use the picker, the notes below still apply — Ookla has no single fixed URL, so a manual profile needs the per-server download/upload endpoints.
+
+---
+
+**The manual details:** MultiKmwan's speed test fetches a URL out of each WAN (either a `{bytes}` endpoint or a fixed-size file). speedtest.net uses a dynamic server list and its own protocol, so there's nothing to paste into the Download/Upload URL fields. Your options:
 
 1. **Run your own test target (recommended).** MultiKmwan is built for this — you said you don't want public servers. Put a fixed-size file on any box on your LAN or a VPS and point a server profile at it:
    ```
