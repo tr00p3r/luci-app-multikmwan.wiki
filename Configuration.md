@@ -52,9 +52,15 @@ config client
 	option enabled '1'
 	option label 'David PC'
 	option src '192.168.0.50'      # IP or CIDR
-	list order 'wan2'              # try wan2 first,
-	list order 'wan'              # then wan,
-	list order 'wan3'            # then wan3
+	option mode 'order'            # order | fastest | slowest | backup
+	list order 'wan2'              # (mode=order only) try wan2, then wan, then wan3
+	list order 'wan'
+	list order 'wan3'
 ```
+
+`mode` picks how the WAN list is resolved:
+- **order** — the explicit `list order` you set.
+- **fastest** / **slowest** — non-metered WANs sorted by the latest speed test; recomputed every sync, so the client follows the best (or worst) line as speeds change.
+- **backup** — metered/backup links first, then the rest as fallback.
 
 Rules only take effect when `global.enabled = 1`. Give targeted devices a static DHCP lease so their address doesn't change out from under the rule.

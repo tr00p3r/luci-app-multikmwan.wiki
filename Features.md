@@ -15,7 +15,7 @@ Each WAN gets a **stable colour** used consistently across every page — the ca
 
 ## Client Preference
 
-- Send specific LAN devices out a chosen WAN, in a fall-through order, via Linux policy routing on top of `kmwan`.
+- Send specific LAN devices out a WAN, either as a **specific fall-through order** or by a **role that tracks measurements** — Fastest, Slowest, or Backup (metered-first) — via Linux policy routing on top of `kmwan`.
 - Pick a device from a **dropdown of known DHCP hosts** (static reservations first, dynamic leases flagged), or type an IP/CIDR.
 - A down WAN's routing table is emptied, so the client automatically falls through to its next choice.
 - Settings persist to flash (see [[How it works|How-it-works]] on persistence).
